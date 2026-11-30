@@ -509,3 +509,24 @@ function addPlantFromForm(){var name=$('#fName').value.trim();if(!name){toast('G
  S.plants.push({id:uid(),name:name,type:type,room:room,interval:iv,lastWatered:last,sample:false});
  save(S);renderAll();$('#fName').value='';toast(name+' joined your shelf.');}
 function openDrawer(id){var p=null;S.plants.forEach(function(x){if(x.id===id)p=x;});if(!p)return;
+ var lib=libFor(p.type);var d=dueIn(p);
+ var body='<span class="eyebrow">'+esc(p.type)+'</span><h2>'+esc(p.name)+'</h2><p class="helper">'+esc(p.room)+' · water every '+p.interval+' days</p><div style="margin:12px 0">'+duePill(p)+'</div>'
+  +'<dl class="kv"><dt>Next watering</dt><dd>'+pretty(dueDate(p))+(d<0?' ('+(-d)+' days overdue)':d===0?' (today)':' (in '+d+' days)')+'</dd><dt>Last watered</dt><dd>'+pretty(p.lastWatered)+'</dd><dt>Light</dt><dd>'+(lib?esc(lib.light):'—')+'</dd><dt>Pet safe</dt><dd>'+(lib?(lib.pet?'Yes':'No — keep away from pets'):'—')+'</dd><dt>Difficulty</dt><dd>'+(lib?esc(lib.diff):'—')+'</dd><dt>Typical price</dt><dd>'+(lib?esc(lib.price):'—')+'</dd></dl>'
+  +(lib?'<p class="helper">'+esc(lib.tip)+'</p>':'')
+  +'<div class="drawerBtns"><button class="btn btn-terra btn-sm" data-water="'+p.id+'" type="button">Water now</button><button class="btn btn-ghost btn-sm" data-bump="'+p.id+'" type="button">Water less often (+1 day)</button><button class="btn btn-ghost btn-sm" data-bumpdown="'+p.id+'" type="button">Water more often (−1 day)</button><button class="btn btn-ghost btn-sm" data-del="'+p.id+'" type="button">Remove plant</button></div>'
+  +'<h3 style="margin-top:8px">Watering history</h3><div class="logList">'+(S.log.filter(function(l){return l.plant===p.name;}).sort(function(a,b){return b.date.localeCompare(a.date);}).slice(0,5).map(function(l){return '<div class="logRow"><span>Watered</span><small>'+pretty(l.date)+'</small></div>';}).join('')||'<div class="emptyNote">No waterings logged for this plant yet.</div>')+'</div>';
+ $('#drawerBody').innerHTML=body;$('#drawer').classList.add('show');}
+function closeDrawer(){$('#drawer').classList.remove('show');}
+function copySummary(){var lines=['My plants — PlantKit summary ('+pretty(todayStr())+')'];
+ S.plants.forEach(function(p){lines.push('• '+p.name+' ('+p.type+', '+p.room+') — next watering '+pretty(dueDate(p))+', every '+p.interval+' days');});
+ lines.push('Streak: '+streak()+' days · Waterings this week: '+wateredThisWeek());
+ var text=lines.join('\n');
+ function done(){toast('Summary copied — paste it anywhere.');}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}else fallback();
+ function fallback(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Copy failed — select the text manually.');}document.body.removeChild(ta);}}
+function renderAll(){renderStats();renderToday();renderShelf();renderLibrary(window.__libFilter||'all');renderLog();}
+
+/* ================= wiring ================= */
+document.addEventListener('click',function(e){
+ var w=e.target.closest('[data-water]');if(w){waterPlant(w.getAttribute('data-water'));closeDrawer();return;}
+ var o=e.target.closest('[data-open]');if(o){openDrawer(o.getAttribute('data-open'));return;}
