@@ -33,3 +33,4 @@ One single self-contained `index.html` — no backend, no signup. All data lives
 ## Notes
 
 Care notes are general guidance for common houseplants, not a substitute for a nursery's advice. Prices are typical Bengaluru nursery ranges, November 2026.
+Verified live 2026-11-30: https://abhiramunni.github.io/plantkit/ renders (intro, hero, shelf, library, doctor, guides).
