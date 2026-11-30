@@ -126,3 +126,46 @@ section.block{margin-bottom:38px}
 .ringWrap small{color:var(--ink2);font-size:.82rem;line-height:1.4}
 .shelfPlank{height:12px;background:linear-gradient(90deg,#a9805a,#c19a6b,#a9805a);border-radius:6px;margin:14px 4px 6px;box-shadow:0 3px 8px rgba(42,28,18,.18)}
 .addCard{border:2px dashed #cbb693;background:rgba(255,253,247,.6);border-radius:16px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink2);font-weight:600;cursor:pointer}
+.addCard:hover{border-color:var(--bronze);color:var(--bronze)}
+.addCard .plus{width:44px;height:44px;border-radius:50%;background:var(--bronze);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;line-height:1}
+
+/* ---------- forms ---------- */
+.formCard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);margin-top:14px}
+.formGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.formGrid{grid-template-columns:1fr}}
+.field label{display:block;font-size:.83rem;font-weight:600;margin-bottom:6px;color:var(--ink2)}
+.field input,.field select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.field .hint{font-size:.8rem;color:var(--ink2);margin-top:5px}
+
+/* ---------- library ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.88rem;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fdf6ea;border-color:var(--ink)}
+.libGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.libGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.libGrid{grid-template-columns:1fr}}
+.libCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.libCard h3{font-size:1.1rem}
+.libCard .sci{font-style:italic;color:var(--ink2);font-size:.85rem}
+.libFacts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.libCard .tip{font-size:.88rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}
+.libCard .foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.libCard .price{font-weight:700;color:var(--terra)}
+
+/* ---------- doctor / light ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.panel h3{font-size:1.25rem;margin-bottom:4px}
+.symGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.symBtn{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 13px;font-weight:600;font-size:.92rem;color:var(--ink)}
+.symBtn:hover{border-color:var(--bronze)}
+.symBtn.on{background:var(--ink);color:#fdf6ea;border-color:var(--ink)}
+.resultBox{margin-top:14px;background:var(--paper2);border-radius:14px;padding:15px;font-size:.93rem}
+.resultBox b{color:var(--terra)}
+.resultBox ul{margin:8px 0 0 18px}
+.resultBox li{margin-bottom:4px}
+.lightGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.lightBtn{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:13px;font-weight:600;text-align:left}
+.lightBtn small{display:block;font-weight:400;color:var(--ink2);font-size:.83rem;margin-top:2px}
