@@ -312,3 +312,52 @@ footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-bet
   </section>
 
   <section class="block" id="doctor">
+    <div class="secHead"><span class="eyebrow">Plant doctor</span><h2>What's wrong with my plant?</h2><span class="helper">Pick the symptom — no photo needed, no account, just the usual suspects.</span></div>
+    <div class="split">
+      <div class="panel">
+        <h3>Pick a symptom</h3>
+        <p class="helper">One tap is enough — the doctor checks the most likely cause first.</p>
+        <div class="symGrid" id="symGrid"></div>
+        <div class="resultBox" id="docResult"><b>Not sure where to start?</b><br>Yellow leaves are the most common complaint — and nine times out of ten, the plant is drowning, not thirsty.</div>
+      </div>
+      <div class="panel">
+        <h3>Which window is it near?</h3>
+        <p class="helper">Light is the one thing you can't fix with water. Match the plant to the window.</p>
+        <div class="lightGrid" id="lightGrid"></div>
+        <div class="resultBox" id="lightResult"><b>Rule of thumb:</b> if you can read a book comfortably where the plant sits, without switching on a light, most indoor plants will manage there.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="log">
+    <div class="secHead"><span class="eyebrow">Care log</span><h2>Your last 7 days</h2><span class="helper">Every watering is logged automatically when you tap “Watered”.</span></div>
+    <div class="logStrip" id="logStrip"></div>
+    <div class="logList" id="logList"></div>
+  </section>
+
+  <section class="block" id="guides">
+    <div class="secHead"><span class="eyebrow">Care guides</span><h2>Plain-language plant care</h2><span class="helper">Six short guides — the stuff nursery staff wish they'd told you.</span></div>
+    <div class="guideImg"><img src="plantkit-flatlay.webp" alt="Watering can, terracotta pots, pruners and a plant care notebook" onerror="this.style.display='none'"></div>
+    <div class="guideList" id="guideList"></div>
+  </section>
+
+  <section class="block" id="settings">
+    <div class="secHead"><span class="eyebrow">Your data</span><h2>Settings &amp; backup</h2><span class="helper">Everything lives in this browser only — nothing is uploaded anywhere.</span></div>
+    <div class="settingsRow">
+      <button class="btn btn-gold" id="copySummary" type="button">Copy my plant summary</button>
+      <button class="btn btn-ghost" id="removeSamples" type="button">Remove sample plants</button>
+      <button class="btn btn-ghost" id="eraseAll" type="button">Erase everything</button>
+    </div>
+    <p class="helper" style="margin-top:12px">Sample plants are the six that came with the app — Goldie, Saanp, Lily, Tulsi, Vera and Spidey. “Erase everything” wipes the shelf, the log and the streak, and starts you from an empty shelf.</p>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <span><b class="serif">PlantKit</b> — made for people who love plants and forget to water them.</span>
+    <span>Care notes are general guidance for common houseplants, not a substitute for a nursery's advice. Prices are typical Bengaluru nursery ranges, Nov 2026.</span>
+  </div>
+</footer>
+
+<div id="drawer" role="dialog" aria-label="Plant details">
+  <div id="drawerBg"></div>
