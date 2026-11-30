@@ -411,3 +411,39 @@ var GUIDES=[
 var SEED_PLANTS=[
  {id:'p1',name:'Goldie',type:'Money Plant',room:'Living room',interval:7,lastWatered:'2026-11-23',sample:true},
  {id:'p2',name:'Saanp',type:'Snake Plant',room:'Bedroom',interval:14,lastWatered:'2026-11-20',sample:true},
+ {id:'p3',name:'Lily',type:'Peace Lily',room:'Balcony',interval:5,lastWatered:'2026-11-27',sample:true},
+ {id:'p4',name:'Tulsi',type:'Tulsi',room:'Balcony',interval:2,lastWatered:'2026-11-29',sample:true},
+ {id:'p5',name:'Vera',type:'Aloe Vera',room:'Windowsill',interval:14,lastWatered:'2026-11-18',sample:true},
+ {id:'p6',name:'Spidey',type:'Spider Plant',room:'Living room',interval:7,lastWatered:'2026-11-28',sample:true}
+];
+var SEED_LOG=[
+ {date:'2026-11-23',plant:'Goldie'},{date:'2026-11-26',plant:'Tulsi'},{date:'2026-11-27',plant:'Lily'},{date:'2026-11-27',plant:'Tulsi'},
+ {date:'2026-11-28',plant:'Spidey'},{date:'2026-11-29',plant:'Tulsi'}
+];
+
+/* ================= utils ================= */
+var LS_KEY='plantkit-v1', LS_COACH='plantkit-coach', LS_SEEN='plantkit-seen';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function $(s){return document.querySelector(s);}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s));}
+function parseD(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function fmtD(d){var y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return y+'-'+m+'-'+dd;}
+function addDaysStr(s,n){var d=parseD(s);d.setDate(d.getDate()+n);return fmtD(d);}
+function diffDays(a,b){return Math.round((parseD(b)-parseD(a))/86400000);}
+function todayStr(){if(window.PlantKit&&PlantKit.NOW)return PlantKit.NOW;return fmtD(new Date());}
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function pretty(s){var d=parseD(s);return DAYS[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()];}
+function uid(){return 'p'+Date.now().toString(36)+Math.floor(Math.random()*1000);}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(function(){t.classList.remove('show');},2600);}
+
+/* ================= state ================= */
+function defaultState(){return {plants:SEED_PLANTS.map(function(p){return Object.assign({},p);}),log:SEED_LOG.map(function(l){return Object.assign({},l);})}; }
+function load(){try{var raw=localStorage.getItem(LS_KEY);if(raw){var s=JSON.parse(raw);if(s&&Array.isArray(s.plants)&&Array.isArray(s.log))return s;}}catch(e){}var s=defaultState();save(s);return s;}
+function save(s){try{localStorage.setItem(LS_KEY,JSON.stringify(s));}catch(e){}}
+var S=load();
+function libFor(type){for(var i=0;i<LIBRARY.length;i++)if(LIBRARY[i].type===type)return LIBRARY[i];return null;}
+function dueDate(p){return addDaysStr(p.lastWatered,p.interval);}
+function dueIn(p){return diffDays(todayStr(),dueDate(p));}
+function thirst(p){var d=dueIn(p);return d<0?'overdue':(d===0?'today':(d===1?'tomorrow':'later'));}
+function streak(){var set={};S.log.forEach(function(l){set[l.date]=1;});var dates=Object.keys(set).sort();if(!dates.length)return 0;var last=dates[dates.length-1];var gap=diffDays(last,todayStr());if(gap>1)return 0;var n=0,cur=last;while(set[cur]){n++;cur=addDaysStr(cur,-1);}return n;}
