@@ -361,3 +361,29 @@ footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-bet
 
 <div id="drawer" role="dialog" aria-label="Plant details">
   <div id="drawerBg"></div>
+  <div id="drawerCard">
+    <button id="drawerClose" type="button" aria-label="Close">×</button>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+/* ================= data ================= */
+var LIBRARY=[
+ {type:'Money Plant',sci:'Epipremnum aureum',light:'Indirect bright',water:7,pet:false,diff:'Easy',price:'₹99–199',tip:'Trails beautifully from a shelf. Snip a stem, pop it in water, and you have a free plant in two weeks.'},
+ {type:'Snake Plant',sci:'Sansevieria trifasciata',light:'Low light',water:14,pet:false,diff:'Easy',price:'₹199–399',tip:'Thrives on neglect — it would rather be underwatered than overwatered. Perfect for the bedroom corner.'},
+ {type:'Spider Plant',sci:'Chlorophytum comosum',light:'Indirect bright',water:7,pet:true,diff:'Easy',price:'₹149–299',tip:'Makes baby “spiderettes” on long stems. Snip one off, pot it, gift it. Safe around cats and dogs.'},
+ {type:'Peace Lily',sci:'Spathiphyllum wallisii',light:'Low light',water:5,pet:false,diff:'Medium',price:'₹249–449',tip:'Droops dramatically when thirsty, then perks up within hours of watering. Its white “flower” is actually a leaf.'},
+ {type:'Areca Palm',sci:'Dypsis lutescens',light:'Indirect bright',water:7,pet:true,diff:'Medium',price:'₹299–599',tip:'Wants humidity — mist the leaves or keep a tray of pebbles and water under the pot. Brown tips mean dry air.'},
+ {type:'Tulsi',sci:'Ocimum sanctum',light:'Direct sun',water:2,pet:true,diff:'Easy',price:'₹49–99',tip:'Needs 4–6 hours of sun and hates wet feet. Water in the morning, never at night, and pinch the flowers off to keep leaves coming.'},
+ {type:'Aloe Vera',sci:'Aloe barbadensis miller',light:'Direct sun',water:14,pet:false,diff:'Easy',price:'₹99–199',tip:'The gel soothes burns, but the plant itself is a succulent — soggy soil rots it in days. Less water, more sun.'},
+ {type:'ZZ Plant',sci:'Zamioculcas zamiifolia',light:'Low light',water:14,pet:false,diff:'Easy',price:'₹299–499',tip:'Stores water in its potato-like rhizomes, so it forgives a forgotten fortnight. Grows slowly — that is normal.'},
+ {type:'Rubber Plant',sci:'Ficus elastica',light:'Indirect bright',water:7,pet:false,diff:'Medium',price:'₹249–449',tip:'Wipe the big leaves with a damp cloth once a month — dusty leaves photosynthesise poorly and look dull.'},
+ {type:'Fiddle-Leaf Fig',sci:'Ficus lyrata',light:'Indirect bright',water:7,pet:false,diff:'Hard',price:'₹499–999',tip:'The diva of the list. Hates being moved, hates draughts, drops leaves when sulking. Give it one bright spot and leave it alone.'},
+ {type:'Monstera',sci:'Monstera deliciosa',light:'Indirect bright',water:7,pet:false,diff:'Medium',price:'₹399–799',tip:'The splits in the leaves appear as it matures. A moss pole to climb on means bigger leaves, faster.'},
+ {type:'Jade Plant',sci:'Crassula ovata',light:'Direct sun',water:10,pet:false,diff:'Easy',price:'₹149–299',tip:'A succulent that looks like a tiny tree. Let the soil dry fully between waterings, and give it the sunniest sill you have.'}
+];
+var SYMPTOMS=[
