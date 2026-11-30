@@ -212,3 +212,64 @@ footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-bet
 .kv dt{color:var(--ink2)} .kv dd{font-weight:600}
 .drawerBtns{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fdf6ea;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.92rem;z-index:220;transition:transform .3s ease;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- intro -->
+<div id="intro" role="dialog" aria-label="Welcome">
+  <svg class="leaf" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 6C14 14 8 30 12 46c3 12 12 14 20 12 14-4 20-20 16-34C44 14 38 8 32 6Z" fill="#d9a441"/><path d="M32 10v44" stroke="#1d130b" stroke-width="2.4" stroke-linecap="round"/><path d="M32 24c6-2 12-1 16 3M32 34c-6-2-12-1-16 3" stroke="#1d130b" stroke-width="2" stroke-linecap="round"/></svg>
+  <h1>PlantKit</h1>
+  <p>Your indoor jungle, watered on time.</p>
+  <div id="introBarWrap"><div id="introBar"></div></div>
+  <button id="skipIntro" type="button">Skip intro</button>
+</div>
+
+<!-- coach -->
+<div id="coach" role="dialog" aria-label="Quick tour">
+  <div id="coachCard">
+    <span class="eyebrow" id="coachKicker">Quick tour · 1 of 3</span>
+    <h3 id="coachTitle"></h3>
+    <p class="helper" id="coachText"></p>
+    <div id="coachDots"><span class="on"></span><span></span><span></span></div>
+    <div class="coachBtns">
+      <button class="btn btn-ghost btn-sm" id="coachClose" type="button">Skip tour</button>
+      <button class="btn btn-gold btn-sm" id="coachNext" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="14" y="30" width="36" height="24" rx="4" fill="#c05b2e"/><path d="M32 30C32 16 40 8 52 6c1 14-7 22-20 24Z" fill="#7d8b5a"/><path d="M32 30C32 20 26 12 16 10c-1 12 6 20 16 20Z" fill="#5c7a3a"/></svg>
+      <span><b>PlantKit</b><small>Indoor plant care</small></span>
+    </a>
+    <nav class="top">
+      <a href="#today">Today</a><a href="#shelf">My shelf</a><a href="#library">Library</a><a href="#doctor">Doctor</a><a href="#guides">Guides</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <img src="plantkit-hero.webp" alt="Sunlit shelf of potted indoor plants by a window" onerror="this.style.display='none'">
+    <div class="heroShade"></div>
+    <div class="heroText">
+      <span class="eyebrow">Indoor plants · Bengaluru &amp; beyond</span>
+      <h1>Plants don't need a green thumb. They need a reminder.</h1>
+      <p>PlantKit tracks watering, tells you what each plant actually wants, and spots trouble before the leaves do.</p>
+    </div>
+  </div>
+
+  <div class="stats" id="statsRow">
+    <div class="stat"><b id="statPlants">–</b><span>plants on your shelf</span></div>
+    <div class="stat"><b class="n-terra" id="statThirsty">–</b><span>thirsty today</span></div>
+    <div class="stat"><b class="n-gold" id="statStreak">–</b><span>day watering streak</span></div>
+    <div class="stat"><b class="n-sage" id="statWeek">–</b><span>waterings this week</span></div>
+  </div>
+
+  <section class="block" id="today">
+    <div class="secHead"><span class="eyebrow">Today</span><h2>Needs water today</h2><span class="helper">Tap “Watered” and the plant's clock restarts.</span></div>
