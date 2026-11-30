@@ -169,3 +169,46 @@ section.block{margin-bottom:38px}
 .lightGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
 .lightBtn{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:13px;font-weight:600;text-align:left}
 .lightBtn small{display:block;font-weight:400;color:var(--ink2);font-size:.83rem;margin-top:2px}
+.lightBtn.on{background:var(--ink);color:#fdf6ea;border-color:var(--ink)}
+.lightBtn.on small{color:#e8dcc8}
+
+/* ---------- log ---------- */
+.logStrip{display:flex;gap:8px;margin-top:14px}
+.logDay{flex:1;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px 6px;text-align:center;font-size:.8rem}
+.logDay b{display:block;font-size:1.15rem;font-family:'Fraunces',serif}
+.logDay.wet{background:#eef2e2;border-color:#c9d6ae}
+.logDay.wet b{color:#4c642f}
+.logList{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.logRow{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 15px;font-size:.92rem}
+.logRow small{margin-left:auto;color:var(--ink2)}
+
+/* ---------- guides ---------- */
+.guideImg{border-radius:20px;overflow:hidden;margin-top:14px;box-shadow:var(--shadow)}
+.guideImg img{width:100%;height:300px;object-fit:cover;animation:kb 30s ease-in-out infinite alternate}
+.guideList{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.guide>button{width:100%;text-align:left;background:none;border:none;padding:16px 18px;font-weight:700;font-size:1rem;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink)}
+.guide>button .chev{transition:transform .25s}
+.guide.open>button .chev{transform:rotate(180deg)}
+.guideBody{display:none;padding:0 18px 16px;color:var(--ink2);font-size:.93rem}
+.guide.open .guideBody{display:block}
+.guideBody ul{margin:8px 0 0 18px}
+.guideBody li{margin-bottom:4px}
+
+/* ---------- settings / footer ---------- */
+.settingsRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+footer.site{border-top:1px solid var(--line);margin-top:20px;padding:26px 0 40px;color:var(--ink2);font-size:.86rem}
+footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+
+/* ---------- drawer ---------- */
+#drawer{position:fixed;inset:0;z-index:150;display:none}
+#drawer.show{display:block}
+#drawerBg{position:absolute;inset:0;background:rgba(29,19,11,.55)}
+#drawerCard{position:absolute;right:0;top:0;bottom:0;width:min(430px,94vw);background:var(--paper);overflow-y:auto;padding:24px;box-shadow:-16px 0 40px rgba(0,0,0,.25);animation:slideIn .3s ease both}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+#drawerCard h2{font-size:1.6rem;margin:8px 0 2px}
+#drawerClose{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.93rem;margin:14px 0}
+.kv dt{color:var(--ink2)} .kv dd{font-weight:600}
+.drawerBtns{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fdf6ea;padding:12px 20px;border-radius:999px;font-weight:600;font-size:.92rem;z-index:220;transition:transform .3s ease;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
