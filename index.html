@@ -84,3 +84,45 @@ nav.top a:hover{background:var(--paper2);color:var(--ink)}
 .heroText h1{font-size:clamp(1.9rem,5.4vw,3.1rem);max-width:640px}
 .heroText p{margin-top:8px;max-width:560px;opacity:.92}
 .heroText .eyebrow{color:var(--gold)}
+@media(max-width:640px){.hero img{height:340px}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:-8px 0 30px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.stat b{font-family:'Fraunces',serif;font-size:1.9rem;display:block;line-height:1.1}
+.stat span{font-size:.83rem;color:var(--ink2)}
+.stat .n-terra{color:var(--terra)} .stat .n-gold{color:var(--bronze)} .stat .n-sage{color:var(--sage)}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- sections ---------- */
+section.block{margin-bottom:38px}
+.secHead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.secHead h2{font-size:1.65rem}
+.secHead .helper{margin-left:auto}
+@media(max-width:640px){.secHead .helper{margin-left:0}}
+
+/* ---------- today strip ---------- */
+.todayList{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.todayRow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px;box-shadow:var(--shadow)}
+.todayRow .drop{width:42px;height:42px;flex:none;border-radius:12px;background:var(--terra-soft);display:flex;align-items:center;justify-content:center}
+.todayRow b{font-size:1.02rem}
+.todayRow small{display:block;color:var(--ink2);font-size:.85rem}
+.todayRow .btn{margin-left:auto;flex:none}
+.emptyNote{background:var(--sage-soft);border:1px dashed #c3c8a8;border-radius:16px;padding:18px;color:#55603c;margin-top:14px}
+
+/* ---------- shelf ---------- */
+.shelfWrap{background:linear-gradient(180deg,#f6ead6,#efe0c4);border:1px solid var(--line);border-radius:22px;padding:20px 16px 8px;margin-top:14px}
+.shelfGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:860px){.shelfGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.shelfGrid{grid-template-columns:1fr}}
+.plantCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;position:relative}
+.plantCard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,28,18,.14)}
+.plantCard .pot{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;background:var(--sage-soft)}
+.plantCard h3{font-size:1.15rem}
+.plantCard .room{font-size:.83rem;color:var(--ink2)}
+.plantCard .dueLine{margin-top:10px;font-size:.88rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ringWrap{display:flex;align-items:center;gap:10px;margin-top:12px}
+.ringWrap svg{flex:none}
+.ringWrap small{color:var(--ink2);font-size:.82rem;line-height:1.4}
+.shelfPlank{height:12px;background:linear-gradient(90deg,#a9805a,#c19a6b,#a9805a);border-radius:6px;margin:14px 4px 6px;box-shadow:0 3px 8px rgba(42,28,18,.18)}
+.addCard{border:2px dashed #cbb693;background:rgba(255,253,247,.6);border-radius:16px;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--ink2);font-weight:600;cursor:pointer}
