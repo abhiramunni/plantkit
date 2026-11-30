@@ -468,3 +468,19 @@ function renderShelf(){var grid=$('#shelfGrid');
  var cards=S.plants.slice().sort(function(a,b){return dueIn(a)-dueIn(b);}).map(function(p){
   var elapsed=diffDays(p.lastWatered,todayStr());var pct=Math.min(100,Math.max(0,elapsed/p.interval*100));
   var col=thirst(p)==='overdue'?'#b3402a':(thirst(p)==='today'?'#c05b2e':'#7d8b5a');
+  return '<div class="plantCard" data-open="'+p.id+'" tabindex="0" role="button" aria-label="Open '+esc(p.name)+'"><div class="pot"><svg width="30" height="30" viewBox="0 0 64 64" fill="none" aria-hidden="true"><rect x="18" y="34" width="28" height="20" rx="3" fill="#c05b2e"/><path d="M32 34C32 22 39 14 50 12c1 12-6 20-18 22Z" fill="#7d8b5a"/><path d="M32 34C32 24 27 16 18 14c-1 11 5 19 14 20Z" fill="#5c7a3a"/></svg></div><h3>'+esc(p.name)+'</h3><div class="room">'+esc(p.type)+' · '+esc(p.room)+'</div><div class="dueLine">'+duePill(p)+'<span>Next: '+pretty(dueDate(p))+'</span></div><div class="ringWrap">'+ringSVG(pct,col)+'<small>'+elapsed+' of '+p.interval+' days since watering<br>Last watered '+pretty(p.lastWatered)+'</small></div></div>';}).join('');
+ grid.innerHTML=cards+'<div class="addCard" id="addCardBtn" role="button" tabindex="0"><span class="plus">+</span>Add a plant</div>';
+ var add=$('#addCardBtn');if(add){add.addEventListener('click',function(){var f=$('#add');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth'});var n=$('#fName');if(n)n.focus();});}}
+function renderLibrary(filter){filter=filter||'all';
+ var items=LIBRARY.filter(function(x){if(filter==='all')return true;if(filter==='low')return x.light==='Low light';if(filter==='pet')return x.pet;if(filter==='easy')return x.diff==='Easy';if(filter==='sun')return x.light==='Direct sun';return true;});
+ $('#libGrid').innerHTML=items.map(function(x){
+  return '<div class="libCard"><h3>'+esc(x.type)+'</h3><div class="sci">'+esc(x.sci)+'</div><div class="libFacts"><span class="pill soft">'+esc(x.light)+'</span><span class="pill soft">Water every '+x.water+' days</span>'+(x.pet?'<span class="pill ok">Pet safe</span>':'<span class="pill warn">Keep from pets</span>')+'<span class="pill soft">'+esc(x.diff)+'</span></div><div class="tip">'+esc(x.tip)+'</div><div class="foot"><span class="price">'+esc(x.price)+'</span><button class="btn btn-gold btn-sm" data-addlib="'+esc(x.type)+'" type="button">Add to shelf</button></div></div>';}).join('');
+ $$('#libChips .chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-f')===filter);});}
+function renderSymptoms(){$('#symGrid').innerHTML=SYMPTOMS.map(function(s){return '<button class="symBtn" data-sym="'+s.id+'" type="button">'+esc(s.label)+'</button>';}).join('');
+ $('#symGrid').addEventListener('click',function(e){var b=e.target.closest('[data-sym]');if(!b)return;
+  $$('#symGrid .symBtn').forEach(function(x){x.classList.toggle('on',x===b);});
+  var s=null;SYMPTOMS.forEach(function(x){if(x.id===b.getAttribute('data-sym'))s=x;});
+  $('#docResult').innerHTML='<b>'+esc(s.cause)+'.</b><br>What to do:<ul>'+s.fix.map(function(f){return '<li>'+esc(f)+'</li>';}).join('')+'</ul>';});}
+function renderLights(){$('#lightGrid').innerHTML=LIGHTS.map(function(l){return '<button class="lightBtn" data-light="'+l.id+'" type="button">'+esc(l.label)+'<small>'+esc(l.sun)+'</small></button>';}).join('');
+ $('#lightGrid').addEventListener('click',function(e){var b=e.target.closest('[data-light]');if(!b)return;
+  $$('#lightGrid .lightBtn').forEach(function(x){x.classList.toggle('on',x===b);});
