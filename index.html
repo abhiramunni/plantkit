@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlantKit — Your Indoor Jungle, Watered on Time</title>
+<meta name="description" content="PlantKit keeps your indoor plants alive: watering reminders, a plant library, a plant doctor, light finder and plain-language care guides. No account, no server — everything on your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#f3e8d3; --card:#fffdf7; --ink:#2a1c12; --ink2:#6b543d;
+  --bronze:#b7791f; --gold:#d9a441; --terra:#c05b2e; --terra-soft:#f3ddd2;
+  --sage:#7d8b5a; --sage-soft:#e8e9d8; --line:#e7d9bf; --ok:#5c7a3a; --warn:#b7791f; --bad:#b3402a;
+  --shadow:0 10px 30px rgba(42,28,18,.10); --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem}
+a{color:var(--terra)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze);font-weight:700}
+.helper{color:var(--ink2);font-size:.92rem}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:.78rem;font-weight:600;border:1px solid var(--line);background:#fff}
+.pill.ok{background:#eef2e2;color:#4c642f;border-color:#d5ddbd}
+.pill.warn{background:#fdf3dc;color:#8a5c10;border-color:#eed9a4}
+.pill.bad{background:#fbe7e0;color:#8f2f1c;border-color:#f0c4b4}
+.pill.soft{background:var(--paper2);color:var(--ink2)}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:#1d130b;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f7ead2;text-align:center;transition:opacity .6s ease,visibility .6s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+#intro .leaf{width:74px;height:74px;animation:leafIn 1s ease both,sway 3s ease-in-out 1s infinite}
+@keyframes leafIn{from{opacity:0;transform:translateY(18px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+#intro h1{font-size:clamp(2.2rem,7vw,3.4rem);margin:14px 0 6px;animation:rise .9s .25s ease both}
+#intro p{opacity:.85;animation:rise .9s .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#introBarWrap{width:min(280px,70vw);height:4px;background:rgba(247,234,210,.25);border-radius:99px;margin-top:28px;overflow:hidden}
