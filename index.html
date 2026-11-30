@@ -273,3 +273,42 @@ footer.site .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-bet
 
   <section class="block" id="today">
     <div class="secHead"><span class="eyebrow">Today</span><h2>Needs water today</h2><span class="helper">Tap “Watered” and the plant's clock restarts.</span></div>
+    <div class="todayList" id="todayList"></div>
+    <div class="emptyNote" id="todayEmpty" style="display:none">Nothing is thirsty today. Every plant on your shelf is happily watered — check back tomorrow, or peek at what's due next in My Shelf below.</div>
+  </section>
+
+  <section class="block" id="shelf">
+    <div class="secHead"><span class="eyebrow">My shelf</span><h2>Your plants</h2><span class="helper">Tap any plant for its care card, watering log and controls.</span></div>
+    <div class="shelfWrap">
+      <div class="shelfGrid" id="shelfGrid"></div>
+      <div class="shelfPlank"></div>
+    </div>
+  </section>
+
+  <section class="block" id="add">
+    <div class="secHead"><span class="eyebrow">Add a plant</span><h2>New plant on the shelf?</h2><span class="helper">Pick a type and PlantKit fills in the usual watering rhythm — change it if your plant disagrees.</span></div>
+    <div class="formCard">
+      <div class="formGrid">
+        <div class="field"><label for="fName">Plant's name</label><input id="fName" type="text" placeholder="e.g. Goldie" maxlength="24"><div class="hint">A nickname helps you remember which pot is which.</div></div>
+        <div class="field"><label for="fType">What kind of plant?</label><select id="fType"></select><div class="hint" id="typeHint"></div></div>
+        <div class="field"><label for="fRoom">Where does it live?</label><select id="fRoom"><option>Living room</option><option>Bedroom</option><option>Balcony</option><option>Kitchen</option><option>Windowsill</option><option>Bathroom</option><option>Study desk</option></select></div>
+        <div class="field"><label for="fInterval">Water every (days)</label><input id="fInterval" type="number" min="1" max="60" value="7"><div class="hint">Count from the last watering — the finger test in the guides beats any number.</div></div>
+        <div class="field"><label for="fLast">Last watered on</label><input id="fLast" type="date"><div class="hint">Defaults to today. Pick an earlier date if you watered it a few days ago.</div></div>
+        <div class="field" style="display:flex;align-items:flex-end"><button class="btn btn-terra" id="addPlantBtn" type="button" style="width:100%;justify-content:center">Add to my shelf</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="library">
+    <div class="secHead"><span class="eyebrow">Plant library</span><h2>Twelve plants that forgive beginners</h2><span class="helper">Realistic for Indian homes — flats, balconies and that one dark corner.</span></div>
+    <div class="chips" id="libChips">
+      <button class="chip on" data-f="all" type="button">All 12</button>
+      <button class="chip" data-f="low" type="button">Low light</button>
+      <button class="chip" data-f="pet" type="button">Pet safe</button>
+      <button class="chip" data-f="easy" type="button">Easiest</button>
+      <button class="chip" data-f="sun" type="button">Loves sun</button>
+    </div>
+    <div class="libGrid" id="libGrid"></div>
+  </section>
+
+  <section class="block" id="doctor">
