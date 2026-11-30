@@ -530,3 +530,28 @@ function renderAll(){renderStats();renderToday();renderShelf();renderLibrary(win
 document.addEventListener('click',function(e){
  var w=e.target.closest('[data-water]');if(w){waterPlant(w.getAttribute('data-water'));closeDrawer();return;}
  var o=e.target.closest('[data-open]');if(o){openDrawer(o.getAttribute('data-open'));return;}
+ var a=e.target.closest('[data-addlib]');if(a){var lib=libFor(a.getAttribute('data-addlib'));if(lib){$('#fType').value=lib.type;$('#fType').dispatchEvent(new Event('change'));$('#fName').value='';var f=$('#add');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth'});$('#fName').focus();toast(lib.type+' picked — name it and tap “Add to my shelf”.');}return;}
+ var b=e.target.closest('[data-bump]');if(b){var p=null;S.plants.forEach(function(x){if(x.id===b.getAttribute('data-bump'))p=x;});if(p){p.interval=Math.min(60,p.interval+1);save(S);renderAll();openDrawer(p.id);toast(p.name+' now waters every '+p.interval+' days.');}return;}
+ var bd=e.target.closest('[data-bumpdown]');if(bd){var p2=null;S.plants.forEach(function(x){if(x.id===bd.getAttribute('data-bumpdown'))p2=x;});if(p2){p2.interval=Math.max(1,p2.interval-1);save(S);renderAll();openDrawer(p2.id);toast(p2.name+' now waters every '+p2.interval+' days.');}return;}
+ var del=e.target.closest('[data-del]');if(del){var id=del.getAttribute('data-del');var nm='';S.plants.forEach(function(x){if(x.id===id)nm=x.name;});S.plants=S.plants.filter(function(x){return x.id!==id;});save(S);renderAll();closeDrawer();toast(nm+' removed from your shelf.');return;}
+ var chip=e.target.closest('#libChips .chip');if(chip){window.__libFilter=chip.getAttribute('data-f');renderLibrary(window.__libFilter);return;}
+});
+$('#drawerClose').addEventListener('click',closeDrawer);
+$('#drawerBg').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer();});
+$('#addPlantBtn').addEventListener('click',addPlantFromForm);
+$('#copySummary').addEventListener('click',copySummary);
+$('#removeSamples').addEventListener('click',function(){var before=S.plants.length;S.plants=S.plants.filter(function(p){return !p.sample;});S.log=S.log.filter(function(l){return S.plants.some(function(p){return p.name===l.plant;});});save(S);renderAll();toast(before-S.plants.length? 'Sample plants removed.':'No sample plants left to remove.');});
+$('#eraseAll').addEventListener('click',function(){if(!window.confirm('Erase everything? Your plants, log and streak will be gone.'))return;S={plants:[],log:[]};save(S);renderAll();toast('All erased — your shelf is empty.');});
+
+/* ================= intro & coach ================= */
+var COACH=[
+ {k:'Quick tour · 1 of 3',t:'Your shelf, at a glance',x:'Each plant card shows when it is next thirsty. Tap a card to water it, change its rhythm, or see its care facts.'},
+ {k:'Quick tour · 2 of 3',t:'The Plant Doctor has your back',x:'Yellow leaves? Drooping? Pick the symptom and get the most likely cause first — no photo, no guesswork.'},
+ {k:'Quick tour · 3 of 3',t:'Everything stays on your device',x:'No account, no uploads. Your plants, log and streak live in this browser only. Add a plant below to make it yours.'}
+];
+var coachStep=0;
+function showCoach(step){coachStep=step;var c=COACH[step];
+ $('#coachKicker').textContent=c.k;$('#coachTitle').textContent=c.t;$('#coachText').textContent=c.x;
+ $$('#coachDots span').forEach(function(d,i){d.classList.toggle('on',i<=step);});
+ $('#coachNext').textContent=step===COACH.length-1?'Done':'Next';
